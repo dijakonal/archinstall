@@ -177,6 +177,13 @@ class ProfileHandler:
 			case GreeterType.GreetdDms:
 				packages = ['greetd']
 				service = ['greetd']
+			case GreeterType.GreetdDms:
+				packages = ['greetd']
+				service = ['greetd']
+			case GreeterType.GreetdNoctalia:
+				packages = ['greetd', 'noctalia-greeter']
+				service = ['greetd']
+
 
 		if packages:
 			install_session.add_additional_packages(packages)
@@ -212,6 +219,18 @@ class ProfileHandler:
 				'#  Path                    Mode User    Group   Age Argument\n'
 				'd /var/cache/dms-greeter   0750 greeter greeter -\n'
 				'd /var/lib/greeter         0755 greeter greeter -\n',
+			)
+	
+		if greeter == GreeterType.GreetdNoctalia:
+			greetd_config = install_session.target / 'etc/greetd/config.toml'
+			greetd_config.parent.mkdir(parents=True, exist_ok=True)
+			greetd_config.write_text(
+				'[terminal]\n'
+				'vt = 1\n'
+				'\n'
+				'[default_session]\n'
+				'user = "greeter"\n'
+				'command = "noctalia-greeter --cmd niri"\n',
 			)
 
 	def install_gfx_driver(self, install_session: Installer, driver: GfxDriver) -> None:

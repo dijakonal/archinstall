@@ -1,7 +1,10 @@
-from typing import override
+from typing import TYPE_CHECKING, override
 
 from archinstall.default_profiles.profile import DisplayServerType, GreeterType, Profile, ProfileType
-from archinstall.default_profiles.xorg import XorgProfile
+
+if TYPE_CHECKING:
+	from archinstall.lib.installer import Installer
+	from archinstall.lib.models.users import User
 
 class NoctaliaProfile(Profile):
     def __init__(self) -> None:
@@ -32,8 +35,12 @@ class NoctaliaProfile(Profile):
         return GreeterType.GreetdNoctalia
 
     @override
-    def post_install(self, install_session: 'Installer') -> None:
-        super().post_install(install_session)
-        config_dir = install_session.target / 'etc/skel/.config/niri'
-        config_dir.mkdir(parents=True, exist_ok=True)
-        (config_dir / 'config.kdl').write_text('spawn-at-startup "noctalia"\n')
+    def provision(self, install_session: 'Installer', users: list['User']) -> None:
+        for user in users:
+            home = install_session.target / 'home' / user.username
+            niri_dir = home / '.config/niri'
+            niri_dir.mkdir(parents=True, exist_ok=True)
+            config_file = niri_dir / 'config.kdl'
+            if not config_file.exists():
+                config_file.write_text('spawn-at-startup "noctalia"\n')
+                install_session.arch_chroot(f'chown -R {user.username}:{user.username} /home/{user.username}/.config')
