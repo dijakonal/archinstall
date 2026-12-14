@@ -221,12 +221,7 @@ class ProfileHandler:
 			greetd_config = install_session.target / 'etc/greetd/config.toml'
 			greetd_config.parent.mkdir(parents=True, exist_ok=True)
 			greetd_config.write_text(
-				'[terminal]\n'
-				'vt = 1\n'
-				'\n'
-				'[default_session]\n'
-				'user = "greeter"\n'
-				'command = "/usr/bin/noctalia-greeter-session"\n',
+				'[terminal]\nvt = 1\n\n[default_session]\nuser = "greeter"\ncommand = "/usr/bin/noctalia-greeter-session"\n',
 			)
 
 	def install_gfx_driver(self, install_session: Installer, driver: GfxDriver) -> None:

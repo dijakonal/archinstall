@@ -40,6 +40,7 @@ class GreeterType(Enum):
 	GreetdDms = 'dms-greeter'
 	GreetdNoctalia = 'noctalia-greeter'
 
+
 class SelectResult(Enum):
 	NewSelection = auto()
 	SameSelection = auto()
