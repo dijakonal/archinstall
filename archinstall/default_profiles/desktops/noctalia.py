@@ -29,4 +29,4 @@ class NoctaliaProfile(Profile):
     @property
     @override
     def default_greeter_type(self) -> GreeterType:
-        return GreeterType.Greetd
+        return GreeterType.GreetdDms
