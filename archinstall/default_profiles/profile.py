@@ -38,16 +38,6 @@ class GreeterType(Enum):
 	CosmicSession = 'cosmic-greeter'
 	PlasmaLoginManager = 'plasma-login-manager'
 	GreetdDms = 'dms-greeter'
-
-class GreeterType(Enum):
-	Lightdm = 'lightdm-gtk-greeter'
-	LightdmSlick = 'lightdm-slick-greeter'
-	Sddm = 'sddm'
-	Gdm = 'gdm'
-	Ly = 'ly'
-	CosmicSession = 'cosmic-greeter'
-	PlasmaLoginManager = 'plasma-login-manager'
-	GreetdDms = 'dms-greeter'
 	GreetdNoctalia = 'noctalia-greeter'
 
 class SelectResult(Enum):
