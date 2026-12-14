@@ -29,4 +29,11 @@ class NoctaliaProfile(Profile):
     @property
     @override
     def default_greeter_type(self) -> GreeterType:
-        return GreeterType.GreetdDms
+        return GreeterType.GreetdNoctalia
+
+    @override
+    def post_install(self, install_session: 'Installer') -> None:
+        super().post_install(install_session)
+        config_dir = install_session.target / 'etc/skel/.config/niri'
+        config_dir.mkdir(parents=True, exist_ok=True)
+        (config_dir / 'config.kdl').write_text('spawn-at-startup "noctalia"\n')
